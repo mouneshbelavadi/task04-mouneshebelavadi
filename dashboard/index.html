@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal Content Engine | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="logo">
+            <h1>Content<span>Engine</span></h1>
+        </div>
+        <div class="controls hidden" id="navControls">
+            <button id="newRunBtn" class="glass-btn">Upload New Video</button>
+            <select id="runSelector" class="glass-select hidden">
+                <option value="">History...</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- HOME / UPLOAD VIEW -->
+        <section id="uploadView" class="view-section active">
+            <div class="dashboard-header">
+                <h2>Create Viral Clips</h2>
+                <p>Upload a video and let AI find your best moments automatically.</p>
+            </div>
+
+            <form id="uploadForm" class="glass-panel upload-panel">
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm">
+                    <div class="upload-content">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <p class="upload-title">Click or drag a video here</p>
+                        <p class="file-name" id="fileName">MP4, MOV, WEBM</p>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="youtube-input-group">
+                    <label for="youtubeUrl">Paste YouTube Link</label>
+                    <input type="url" id="youtubeUrl" name="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." class="glass-input">
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label for="fromLang">Original Language (From)</label>
+                        <select id="fromLang" name="from_lang" class="glass-select-large">
+                            <option value="Auto Detect" selected>Auto Detect</option>
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Kannada">Kannada</option>
+                            <option value="Telugu">Telugu</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="toLang">Translate To</label>
+                        <select id="toLang" name="to_lang" class="glass-select-large">
+                            <option value="None">None (Keep Original)</option>
+                            <option value="English" selected>English</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Kannada">Kannada</option>
+                            <option value="Telugu">Telugu</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="numSegments">Clips to Generate: <span id="numSegVal">5</span></label>
+                        <input type="range" id="numSegments" name="numSegments" min="1" max="10" value="5">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>Duration (seconds)</label>
+                        <div class="duration-inputs">
+                            <input type="number" id="minDur" name="min_dur" value="15" min="5" max="120" placeholder="Min">
+                            <span>to</span>
+                            <input type="number" id="maxDur" name="max_dur" value="60" min="10" max="300" placeholder="Max">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Generate Magic</button>
+            </form>
+        </section>
+
+        <!-- PROGRESS VIEW -->
+        <section id="progressView" class="view-section hidden">
+            <div class="glass-panel progress-panel">
+                <h2>AI is Working...</h2>
+                <p id="progressStep" class="progress-step">Initializing pipeline...</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="progressPct">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS VIEW -->
+        <section id="resultsView" class="view-section hidden">
+            <div class="dashboard-header">
+                <h2>Generated Packages</h2>
+                <p>Your viral segments, ready for social media.</p>
+            </div>
+
+            <div id="packagesGrid" class="packages-grid">
+                <!-- Cards injected here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Template for a Package Card -->
+    <template id="packageCardTemplate">
+        <article class="package-card glass-panel">
+            <div class="card-video-container">
+                <video class="segment-video" controls loop playsinline>
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+            
+            <div class="card-content">
+                <div class="card-meta">
+                    <span class="segment-badge">Segment <span class="segment-idx"></span></span>
+                    <span class="segment-time"></span>
+                </div>
+                
+                <h3 class="viral-headline"></h3>
+                <p class="hook-reason"></p>
+                
+                <div class="captions-container">
+                    <div class="caption-tab">
+                        <h4>Caption</h4>
+                        <p class="ig-caption"></p>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
